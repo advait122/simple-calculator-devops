@@ -2,16 +2,30 @@ import java.util.Scanner;
 
 public class Calculator {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter first number: ");
-        double a = sc.nextDouble();
+        double a;
+        double b;
+        char op;
 
-        System.out.print("Enter second number: ");
-        double b = sc.nextDouble();
+        // If Jenkins runs (no input available), use default values
+        if (args.length == 3) {
+            a = Double.parseDouble(args[0]);
+            b = Double.parseDouble(args[1]);
+            op = args[2].charAt(0);
+        } else {
+            Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter operation (+ - * /): ");
-        char op = sc.next().charAt(0);
+            System.out.print("Enter first number: ");
+            a = sc.nextDouble();
+
+            System.out.print("Enter second number: ");
+            b = sc.nextDouble();
+
+            System.out.print("Enter operation (+ - * /): ");
+            op = sc.next().charAt(0);
+
+            sc.close();
+        }
 
         double result = 0;
 
@@ -26,17 +40,13 @@ public class Calculator {
                 result = a / b;
             } else {
                 System.out.println("Cannot divide by zero");
-                sc.close();
                 return;
             }
         } else {
             System.out.println("Invalid operator");
-            sc.close();
             return;
         }
 
         System.out.println("Result = " + result);
-
-        sc.close();
     }
 }
